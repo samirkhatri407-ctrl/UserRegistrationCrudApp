@@ -61,4 +61,11 @@ public class UserController {
         userService.delete(id);
         return ResponseEntity.noContent().build();
     }
+
+    @DeleteMapping
+    @Operation(summary = "Delete all users")
+    public ResponseEntity<Void> deleteAll() {
+        userService.deleteAll();
+        return ResponseEntity.noContent().build();
+    }
 }
