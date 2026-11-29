@@ -19,7 +19,9 @@ The application is organized as separate frontend, backend, and database modules
 ## Features
 
 - Create a user registration with the user's name, email, and password.
-- View registered users.
+- Use separate registration and directory pages.
+- Search, view, edit, and delete registered users.
+- Clear all user records with a confirmed directory action.
 - View an individual user's details.
 - Update a user's details.
 - Delete a user registration.
@@ -40,6 +42,15 @@ user-registration-crud/
 ```
 
 The frontend, backend, and database run as separate Docker services. PostgreSQL uses its official image; no separate database application module is needed.
+
+### Frontend page map
+
+| Page | Purpose |
+|---|---|
+| Directory | Search and manage saved users |
+| Register user | Create a user or edit a selected profile |
+
+The React API helper in `frontend/src/api/usersApi.js` keeps HTTP request code in one simple place. Each page is in `frontend/src/pages/` so registration and directory behavior can be understood separately.
 
 ### Backend code map
 
@@ -86,6 +97,7 @@ The backend can expose a user resource under `/api/users`:
 | `GET` | `/api/users/{id}` | Get one user |
 | `PUT` | `/api/users/{id}` | Update a user |
 | `DELETE` | `/api/users/{id}` | Delete a user |
+| `DELETE` | `/api/users` | Delete every user |
 
 Registration requires `firstName`, `lastName`, `email`, `password`, and `dateOfBirth`. Profile fields may be omitted. Passwords are accepted only during registration, hashed with BCrypt, and never included in API responses. Updating a user's profile does not change their password.
 
@@ -140,7 +152,9 @@ Requirements: Docker Desktop with Docker Compose.
    docker compose down
    ```
 
-The PostgreSQL data is kept in the `postgres_data` volume when containers stop. To delete the database data too, run `docker compose down --volumes`.
+The PostgreSQL data is kept in the Docker volume `userregistrationcrudapp_postgres_data`. Running `docker compose down` stops and removes the containers but keeps this volume; the data is available again the next time you run `docker compose up`.
+
+Do not use `docker compose down --volumes` if you want to keep your data. That command deletes the database volume as well.
 
 ## Run backend tests with Maven
 

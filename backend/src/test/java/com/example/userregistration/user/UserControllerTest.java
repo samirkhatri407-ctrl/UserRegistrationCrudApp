@@ -136,6 +136,21 @@ class UserControllerTest {
                 .andExpect(jsonPath("$.details").isArray());
     }
 
+    @Test
+    void deletesEveryUser() throws Exception {
+        mockMvc.perform(post("/api/users")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(validRegistration()))
+                .andExpect(status().isCreated());
+
+        mockMvc.perform(delete("/api/users"))
+                .andExpect(status().isNoContent());
+
+        mockMvc.perform(get("/api/users"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isEmpty());
+    }
+
     private String validRegistration() {
         return """
                 {
