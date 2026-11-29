@@ -101,6 +101,11 @@ public class UserService {
         userRepository.delete(user);
     }
 
+    @Transactional
+    public void deleteAll() {
+        userRepository.deleteAll();
+    }
+
     private User findUser(Long id) {
         return userRepository.findById(id)
                 .orElseThrow(() -> new UserNotFoundException(id));
